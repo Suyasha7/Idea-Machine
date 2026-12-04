@@ -35,7 +35,7 @@ A focused AI-powered YouTube release packaging tool built for **The Moon Devs** 
 
 ## Live Demo & Recording
 
-- **Live Link:** `[Add your Vercel URL here]`
+- **Live Link:** https://idea-machine-omega.vercel.app
 - **Screen Recording:** `[Add your Loom / Google Drive video link here]`
 
 ## How I Built It

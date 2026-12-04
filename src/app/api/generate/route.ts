@@ -135,15 +135,33 @@ export async function POST(request: Request) {
 
     const parsed: GeminiPayload = JSON.parse(result.rawText);
 
+    const lowerTopic = topic.toLowerCase();
+    const blockedTags = new Set(["#themoondevs", "#moondevs", "#aivisualizer"]);
+
+    const hashtags = (parsed.hashtags ?? [])
+      .map((tag) => (tag.startsWith("#") ? tag : `#${tag}`))
+      .filter((tag) => {
+        const normalized = tag.toLowerCase();
+        if (!blockedTags.has(normalized)) return true;
+        if (normalized === "#aivisualizer" && lowerTopic.includes("visualizer")) {
+          return true;
+        }
+        if (
+          (normalized === "#themoondevs" || normalized === "#moondevs") &&
+          lowerTopic.includes("moon devs")
+        ) {
+          return true;
+        }
+        return false;
+      });
+
     const ideaPackage: IdeaPackage = {
       id: `idea-${Date.now()}`,
       mode,
       topic,
       titles: parsed.titles?.slice(0, 5) ?? [],
       description: parsed.description ?? "",
-      hashtags: (parsed.hashtags ?? []).map((tag) =>
-        tag.startsWith("#") ? tag : `#${tag}`
-      ),
+      hashtags,
       createdAt: new Date().toISOString(),
     };
 
